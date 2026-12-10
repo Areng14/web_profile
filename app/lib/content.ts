@@ -188,8 +188,8 @@ export const projects: ApiProject[] = [
     gradientColor: ["#22C55E", "#0EA5E9"],
     gradientAngle: 45,
     gitRepo: "Areng14/BrowserQuiz",
-    // TODO: tick the languages it's built with in the admin panel
-    skillId: [],
+    // Node.js server and vanilla JS front end, a Python code runner, shipped as Docker images
+    skillId: ["javascript", "nodejs", "python", "docker"],
     hasUsers: true,
   },
   {
