@@ -28,6 +28,11 @@ export function seedSkillRecords(): SkillRecord[] {
   }));
 }
 
+// Projects added to the seed content after launch. The first seed skips them; each is
+// inserted once into an existing database as a draft, to be finished and published in
+// the panel (see db/setup.ts).
+export const LATER_PROJECT_IDS = ["20"];
+
 export function seedProjectRecords(): ProjectRecord[] {
   return seedProjects.map((p, i) => {
     const details = projectDetails[p.id];
