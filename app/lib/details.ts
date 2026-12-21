@@ -330,7 +330,7 @@ export const projectDetails: Record<string, ProjectDetails> = {
     sections: [
       {
         body: [
-          "AlgebraLoop started because my friends and I wanted somewhere to put free browser games. The math part is real though.",
+          "AlgebraLoop started because my friends and I wanted somewhere to put free browser games, like my [tower defense](/projects/tower-defense). The math part is real though.",
           "It has 9 courses, from Algebra 1 to AP Calc and Linear Algebra, with about 100 units. There's no fixed list of questions. Every unit has templates that get filled in with random numbers, so you don't run out.",
         ],
       },
@@ -383,6 +383,7 @@ export const projectDetails: Record<string, ProjectDetails> = {
     sections: [
       {
         body: [
+          "This was for a capstone project to teach people about induced demand. That's when you add more roads to fix the traffic, more people start driving, and you end up with traffic again.",
           "You draw 2-lane and 4-lane roads, place homes, offices, shops and factories, and then everyone has to get to work. You have to keep them moving without going bankrupt.",
           "The cars try to drive like real ones:",
           [
@@ -463,6 +464,7 @@ export const projectDetails: Record<string, ProjectDetails> = {
     sections: [
       {
         body: [
+          "I made this one for [AlgebraLoop](/projects/algebraloop), but you can play it right here too.",
           "It's made with Three.js and no framework, and every sound is made live by code instead of audio files. It has:",
           [
             "20 towers, each with two upgrade paths of four tiers",

@@ -249,7 +249,7 @@ export const projects: ApiProject[] = [
     kind: "Game",
     platform: "Browser",
     description:
-      "A chill city builder where traffic is the whole problem. Draw roads, place homes and jobs, time the lights, and try not to go bankrupt.",
+      "A chill city builder about why more roads don't always fix traffic. Draw roads, place homes and jobs, time the lights, and try not to go bankrupt.",
     gradientColor: ["#2D6CDF", "#11AD97"],
     gradientAngle: 45,
     gitRepo: "",
