@@ -40,7 +40,7 @@ export const skills: ApiSkill[] = [
     id: "java",
     skillName: "Java",
     description:
-      "Minigames for a Minecraft server: KitPVP Duels and Extreme Hide and Seek.",
+      "I don't write 2008 code for fun, but it's here for CSA and Minecraft minigames.",
     color: "#E76F00",
     gradientColor: ["#E76F00", "#B07219"],
     gradientAngle: 45,
