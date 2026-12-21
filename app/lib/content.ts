@@ -40,7 +40,7 @@ export const skills: ApiSkill[] = [
     id: "java",
     skillName: "Java",
     description:
-      "I don't write 2008 code for fun, but it's here for CSA and Minecraft minigames.",
+      "I don't write banking systems, but it's here for CSA and Minecraft minigames.",
     color: "#E76F00",
     gradientColor: ["#E76F00", "#B07219"],
     gradientAngle: 45,
