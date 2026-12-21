@@ -21,51 +21,44 @@ export interface ProjectDetails {
 }
 
 export const projectDetails: Record<string, ProjectDetails> = {
-  // BrowserQuiz. Ships as a draft (see app/lib/db/setup.ts): the placeholder sections
-  // get written in the admin panel before it's published.
+  // BrowserQuiz
   "20": {
     images: [
-      { src: "/misc/projects/browserquiz-classroom.webp", alt: "A class taking the AP CSP semester 1 exam, with the join code on the projector" },
-      { src: "/misc/projects/browserquiz-carpark-question.webp", alt: "A student choosing between code answers on a car park pricing question" },
-      { src: "/misc/projects/browserquiz-pseudocode-question.webp", alt: "A multiple choice question on AP pseudocode list operations" },
-      { src: "/misc/projects/browserquiz-counter-question.webp", alt: "A student working through a question about a Counter class" },
-      { src: "/misc/projects/browserquiz-tank-question.webp", alt: "A code question about a water tank class" },
-      { src: "/misc/projects/browserquiz-check-your-work.webp", alt: "The Check your work screen: every question answered, a few flagged for review" },
-      { src: "/misc/projects/browserquiz-teacher-grading.webp", alt: "The teacher grading on a laptop during the exam" },
+      { src: "/misc/projects/browserquiz-classroom.webp", alt: "A class taking the AP CSP semester 1 exam on BrowserQuiz" },
+      { src: "/misc/projects/browserquiz-check-your-work.webp", alt: "The Check your work screen: every question answered, a few marked for review" },
+      { src: "/misc/projects/browserquiz-carpark-question.webp", alt: "A question about car park prices, with code for each choice" },
+      { src: "/misc/projects/browserquiz-counter-question.webp", alt: "A question about what a Counter class prints" },
+      { src: "/misc/projects/browserquiz-tank-question.webp", alt: "A question about a water tank class, in light mode" },
     ],
     sections: [
       {
-        title: "Where it's used",
-        body: ["The AP CSA and AP CSP semester 1 midterms ran on BrowserQuiz."],
-      },
-      {
-        title: "Why I built it",
-        body: ["**TODO:** your story goes here."],
+        body: [
+          "Paper CS exams never felt right to me. You write code by hand, you can't run it, and then someone has to read all of it. So I made BrowserQuiz. You type your code in an actual editor and it grades itself.",
+          "My school ran both of its AP CS semester 1 midterms on it in December 2026, CSA and CSP.",
+        ],
       },
       {
         title: "What it does",
         body: [
           [
-            "code questions graded by hidden tests",
-            "10 question types",
-            "exam lockdown and a live dashboard",
-            "instant grading",
+            "10 question types, like multiple choice, short answer, math, graphing, trace tables and code",
+            "code questions in Java, Python, JavaScript, TypeScript, C, C++, C#, Go and Rust, graded with hidden tests",
+            "a quiz maker built in, and random numbers or question pools so not everyone gets the same quiz",
+            "a live page where the teacher can start everyone at once, pause, or give someone extra time",
+            "if an answer key was wrong, fix it and everyone gets regraded",
+            "corrections after the exam, so students can redo what they missed and earn points back",
           ],
         ],
       },
       {
-        title: "Result",
-        body: ["**TODO:** the teacher's take on instant grading, quoted if they're OK with it."],
-      },
-      {
-        title: "Under the hood",
-        body: ["**TODO:** the stack, the sandboxed code runners and per-teacher encryption."],
-      },
-      {
-        title: "Links",
-        body: ["**TODO:** a demo link, if there's one to share. The repository is linked at the top of the page."],
+        title: "Running other people's code",
+        body: [
+          "This is the scary part. Students send in code and the server has to run it. So the code runs in its own sandbox with no internet, away from the quizzes and the grades.",
+          "Each teacher's quizzes and student data are also encrypted with that teacher's own key, so whoever hosts it can't just open the database and read everything.",
+        ],
       },
     ],
+    tech: ["Node.js", "JavaScript", "Python (code runner)", "SQLite", "Docker", "Monaco Editor", "KaTeX", "MathLive"],
   },
 
   // BeePEE
@@ -84,34 +77,35 @@ export const projectDetails: Record<string, ProjectDetails> = {
     sections: [
       {
         body: [
-          "BeePEE is an Electron + React app for making BEEmod packages, which are mods that add new items to Portal 2's Puzzle Maker. It's a full rewrite of the older BPE editor, merged with BeePKG's features, at about 50k lines and on v1.1.",
+          "Making a BEEmod item by hand means writing config files and building the model yourself. That's a lot of work for one item, so BeePEE does it for you.",
+          "It's my second try at this. The first one was BPE, in Python. BeePEE is a full rewrite in Electron and React, with BeePKG's features added in. It's around 60k lines now and on v1.2.",
         ],
       },
       {
-        title: "The model pipeline",
+        title: "One button to make a model",
         body: [
-          "The hardest part was the custom model pipeline. One \"Make Model\" button takes a level instance (VMF) and turns it into a real game model, chaining Python and Valve's own compiler:",
+          "This was the hardest part. You give it a level instance (a VMF), press \"Make Model\", and it:",
           [
             "merges the instances and converts them to OBJ",
-            "optionally cartoonifies the textures with OpenCV",
-            "converts the textures to Valve's VTF format",
-            "writes a QC file and compiles an MDL with Valve's studiomdl",
-            "builds a matching 3DS collision model",
+            "makes the textures look cartoony with OpenCV, if you want that",
+            "converts the textures to VTF, Valve's format",
+            "writes a QC file and runs Valve's own compiler (studiomdl) to get an MDL",
+            "makes a 3DS collision model to match",
           ],
-          "All of that gets staged and only lands in the package when you hit save.",
+          "None of it touches your package until you hit save.",
         ],
       },
       {
-        title: "Everything an item needs, in one place",
+        title: "The rest of the item",
         body: [
-          "You can set up everything an item needs from one UI: info, inputs/outputs, VMF instances, right-click variables, and VBSP conditions. The conditions use a drag-and-drop block editor that compiles down to Valve's config format, so nobody has to write it by hand.",
-          "There's also an autopacker that scans an instance for custom assets (models, materials and their dependencies) and bundles them into the package automatically, plus a signage designer with SVG import and automatic glow masks.",
+          "Everything else about an item is in the same app: info, inputs and outputs, instances, right-click variables and conditions. Conditions are blocks you drag around, and BeePEE turns them into Valve's config format so you don't have to write it.",
+          "It also has an autopacker, which finds the custom models and materials an instance uses and packs them for you. And there's a signage designer that takes SVGs and makes the glow masks on its own.",
         ],
       },
       {
-        title: "Shipping it",
+        title: "Getting it to people",
         body: [
-          "It ships as a Windows installer and a Linux AppImage, with auto-updates, a beta channel and built-in crash reporting. Crash reports and bug reports go straight to BeeBOT, which triages them.",
+          "There's a Windows installer and a Linux AppImage. It updates itself, has a beta channel, and sends crash and bug reports to BeeBOT, which sorts them.",
         ],
       },
     ],
@@ -138,33 +132,34 @@ export const projectDetails: Record<string, ProjectDetails> = {
     sections: [
       {
         body: [
-          "SmartLung is a full-stack IoT health platform for respiratory muscle training in elderly patients, made of three parts: a touchscreen device for the patient, a Go backend, and a dashboard for clinicians.",
-          "I built it for WICO 2026, so it's a proof of concept: a working prototype of the whole system, not something deployed with real patients.",
+          "SmartLung is for older patients who need to train their breathing muscles. It has three parts: a touchscreen device for the patient, a Go backend, and a dashboard for the clinic.",
+          "I made it with a team for WICO 2026, so it's a prototype. The whole thing works, but no real patients are using it.",
         ],
       },
       {
-        title: "Patient device",
+        title: "The device",
         body: [
-          "ESP32-S3 firmware with a smooth, anti-aliased LVGL touchscreen UI. It guides patients through breathing sessions with a live pressure gauge, then uploads the results to the cloud.",
-          "It reads a differential pressure sensor (MPX100DP through an ADS1115 ADC) and a MAX30102 pulse oximeter over I²C, and handles WiFi onboarding, pairing to a patient, and running offline.",
+          "It's an ESP32-S3 with a touchscreen (LVGL). It walks you through a breathing session with a live pressure gauge, then uploads how it went.",
+          "Breath pressure comes from an MPX100DP sensor through an ADS1115, and pulse and oxygen come from a MAX30102. It also handles its own WiFi setup and pairing, and it still runs when it's offline.",
         ],
       },
       {
-        title: "Security",
+        title: "No faking the data",
         body: [
-          "Each device generates its own ECDSA P-256 keypair on first boot and signs every API request, with replay protection. Clinicians log in with JWT access/refresh tokens and bcrypt-hashed passwords.",
+          "Every device makes its own key the first time it turns on (ECDSA P-256) and signs everything it sends. So you can't make up a reading, and you can't send an old one again. Clinicians just log in, with JWTs and bcrypt passwords behind it.",
         ],
       },
       {
-        title: "Backend",
+        title: "The backend",
         body: [
-          "A multi-tenant Go REST API. Clinics, nurses, patients, devices and sessions are all scoped per organization. It also estimates MIP (the patient's max breathing strength) and flags heart rate and SpO₂. It ships as a Docker image of about 8 MB.",
+          "The API is in Go, and each clinic only sees its own nurses, patients, devices and sessions. The Docker image is only about 8 MB.",
+          "SmartLung also estimates MIP, which is how strong a patient's strongest breath is, and flags heart rate and SpO₂.",
         ],
       },
       {
-        title: "Clinician dashboard",
+        title: "The dashboard",
         body: [
-          "Next.js + TypeScript, with a patient list, custom SVG charts for pressure vs. target and adherence, a session log, device and WiFi management, and caseload reports.",
+          "This is the part the clinic sees, made with Next.js and TypeScript. It has the patient list, charts of pressure against the target, who's keeping up with training, a session log, reports, and settings for the devices and their WiFi.",
         ],
       },
     ],
@@ -192,60 +187,61 @@ export const projectDetails: Record<string, ProjectDetails> = {
     sections: [
       {
         body: [
-          "My capstone project. Ban Nong Kae Prachasarn School is a rural school in Kanchanaburi with about 230 students and staff, and its only water comes from a well. I helped get the school a working filter system, moved its pump onto solar, and built a sensor that keeps checking the water afterward.",
+          "This was my capstone project. Ban Nong Kae Prachasarn School is a rural school in Kanchanaburi with about 230 students and staff, and its only water comes from a well. I helped get them a filter that works, moved the pump to solar, and built a sensor that keeps checking the water after.",
         ],
       },
       {
-        title: "The problem",
+        title: "What was wrong",
         body: [
-          "On a visit I noticed rock-like mineral buildup crusted over one of the faucet pipes. The school's filter was clogged and broken, and students and teachers said the water came out cloudy with an odor. In the dry season the well runs dry and they have to pay other villagers for water.",
-          "I took a sample to Kasetsart University's lab. It came back over the limits:",
+          "When I visited, one of the faucet pipes had minerals built up on it like rock. The filter was clogged and broken, and students and teachers said the water came out cloudy and smelled. In the dry season the well runs out and they have to buy water from other villagers.",
+          "I took a sample to Kasetsart University's lab, and it wasn't good:",
           [
             "Total hardness: 518 mg/L (max 500)",
             "TDS: 786 mg/L (recommended under 600)",
             "Fluoride: 1.0 mg/L, right at the max",
           ],
-          "Research on rural Thai village water systems found the same pattern: filters get installed, then go unmaintained and stop working. So a new filter alone wasn't enough. The school also needed a way to keep checking its water.",
+          "I also read research on village water systems in Thailand, and it's the same story there. Someone installs a filter, nobody maintains it, and it stops working. So a new filter wasn't enough. They needed a way to keep checking the water too.",
         ],
       },
       {
         title: "The fix",
         body: [
-          "Sponsors covered the big costs: a 48,000 baht filter system, installed by Life Water Purifier, and 43,500 baht of solar panels, installed by BJC volunteers, so the well pump runs off the grid. The filter runs in four stages:",
+          "Sponsors paid for the expensive parts: a 48,000 baht filter, installed by Life Water Purifier, and 43,500 baht of solar panels, installed by BJC volunteers, so the pump runs off the grid. The filter has four stages:",
           [
-            "carbon for the odor",
+            "carbon for the smell",
             "anthracite for the cloudiness",
             "a softener for the hardness",
             "reverse osmosis",
           ],
-          "For the monitor itself, I ran a fundraiser selling 3D printed toys and meme shirts. It raised 19,000 baht: 10,000 went into building the monitor, and the other 9,000 became scholarships for 9 students.",
+          "To pay for the monitor I ran a fundraiser selling 3D printed toys and meme shirts. It made 19,000 baht. 10,000 went into the monitor, and the other 9,000 became scholarships for 9 students.",
         ],
       },
       {
         title: "The monitor",
         body: [
-          "Arduino firmware in C++ that measures pH, TDS and turbidity, and sends regular readings to the school through a Telegram bot.",
-          "Version 1 took 10 Sundays: a 3D printed shell with a probe dropped into the storage tank. It failed. Water seeped in through the print's layer lines, and it only measured the tank, not what came out of the tap.",
-          "Version 2 took another 15 Sundays. I redesigned it so water flows through the sensors continuously.",
+          "It's an Arduino, coded in C++, that measures pH, TDS and turbidity and sends the readings to the school with a Telegram bot.",
+          "Version 1 took 10 Sundays and it failed. It was a 3D printed shell with a probe, sitting in the storage tank. Water got in through the layer lines of the print, and it only measured the tank anyway, not what came out of the tap.",
+          "Version 2 took another 15 Sundays. This time the water flows through the sensors the whole time.",
         ],
       },
       {
         title: "Workshops",
         body: [
-          "We ran workshops to teach 30 students how filtration works, so they could take it home to their parents. The first one flopped: we used the wrong carbon and the water came out murky. We redid it with a clear staircase filter that shows every stage.",
+          "We also taught 30 students how filters work, so they could explain it to their parents. The first workshop flopped. We used the wrong carbon and the water came out murky. We did it again with a clear staircase filter where you can see every stage.",
         ],
       },
       {
-        title: "Results",
+        title: "Did it work?",
         body: [
-          "Before is the October 2025 lab report, after is the monitor's March 2026 readings:",
+          "The filter did. 230 people have filtered water now and the pump runs on solar. The monitor only kind of did.",
+          "Before is the lab report from October 2025, after is what the monitor read in March 2026:",
           [
             "pH: 7.6 → 6.85, within the permissible 6.5–9.2",
-            "Turbidity: 0.3 NTU → 0% (the sensor reads a percentage, not NTU)",
-            "TDS: no valid reading from the sensor",
+            "Turbidity: 0.3 NTU → 0% (the sensor gives a percentage, not NTU)",
+            "TDS: the sensor never gave a valid reading",
             "Hardness and fluoride: the monitor doesn't measure them",
           ],
-          "The filter worked: 230 people have filtered water, and the pump runs on solar. The monitor only partly did. In April the pH sensor read 10, most likely drift, since pH probes need regular recalibration, and the TDS sensor never gave a valid reading.",
+          "In April the pH sensor said 10. That's most likely drift, because pH probes need to be recalibrated regularly.",
         ],
       },
       {
@@ -253,10 +249,10 @@ export const projectDetails: Record<string, ProjectDetails> = {
         body: [
           [
             "recalibrate the sensors on a schedule",
-            "get a second lab test to properly measure how well the filter works",
-            "run the monitor on a test rig long-term before deploying it",
+            "get a second lab test, so I can actually say how well the filter works",
+            "leave the monitor running on a test rig for a long time before installing it",
           ],
-          "I'm going back in December to check on the sensor and take another lab sample.",
+          "I haven't gone back to check on the sensor yet, but I still want to.",
         ],
       },
     ],
@@ -278,33 +274,33 @@ export const projectDetails: Record<string, ProjectDetails> = {
     sections: [
       {
         body: [
-          "BeeBOT runs the BeemodTools Discord server and has two main jobs: catching scams and triaging BeePEE's crash reports. It's about 12k lines of Python, running on a live server.",
+          "BeeBOT runs the BeemodTools Discord server. It has two main jobs: catching scammers and sorting BeePEE's crash reports. It's about 12k lines of Python and it's running on the server right now.",
         ],
       },
       {
-        title: "Scam detection",
+        title: "Catching scams",
         body: [
-          "Every message goes through a layered pipeline:",
+          "Every message goes through a few checks:",
           [
-            "a DistilBERT classifier I fine-tuned (97.9% accuracy, 0.979 F1)",
-            "GPT-4o for the uncertain cases",
-            "perceptual image hashing plus OCR to catch scam screenshots",
-            "a cross-channel spam detector that auto-mutes anyone posting the same thing in several channels",
+            "a DistilBERT model I fine-tuned (97.9% accuracy, 0.979 F1)",
+            "GPT-4o, for the ones my model isn't sure about",
+            "image hashing and OCR, because a lot of scams are screenshots",
+            "a spam check that mutes anyone posting the same thing in a bunch of channels",
           ],
-          "It's smart about who it scans. Mods skip it, active long-time members skip image scans, and watchlisted users always get checked. The model keeps improving: mods confirm or reject flagged messages with buttons, and half of GPT's verdicts are automatically added to the training data.",
+          "It doesn't check everyone the same way. Mods get skipped, active long-time members skip the image scan, and people on the watchlist always get checked. Mods can press a button to say if it was right or wrong, and those answers train the next model, along with half of GPT's.",
         ],
       },
       {
         title: "Crash reports",
         body: [
-          "BeePEE sends crash reports to an HTTP endpoint on the bot, which is rate-limited and filters out junk reports. A fast model first checks whether the bug was already reported, and merges it into the existing thread if so.",
-          "Otherwise an agent using OpenAI tool calling reads through the user's .bpee package file by file to find the likely cause. It then opens a forum thread tagged with the app version, and mods can close it with /resolve.",
+          "When BeePEE crashes, it sends the report to BeeBOT. BeeBOT throws out the junk, then checks if someone already reported the same bug. If they did, it goes in the same thread.",
+          "If it's a new one, an AI agent opens the user's .bpee package and reads through the files to find what probably broke. Then it makes a forum thread with the app version on it, and mods close it with /resolve when it's fixed.",
         ],
       },
       {
-        title: "The rest",
+        title: "The normal bot stuff",
         body: [
-          "It also handles the usual moderation (timed mutes and bans that survive restarts, purge, softban, logging). It runs on SQLite locally and Postgres in production on Railway.",
+          "It also does timed mutes and bans (they survive restarts), purge, softban and logging. It uses SQLite on my computer and Postgres on Railway.",
         ],
       },
     ],
@@ -334,40 +330,41 @@ export const projectDetails: Record<string, ProjectDetails> = {
     sections: [
       {
         body: [
-          "AlgebraLoop has 9 courses, from Algebra 1 through AP Calc and Linear Algebra, and about 100 units of practice. Each unit is a set of question families: a prompt pattern plus parameter ranges, rolled from a seed and rendered with KaTeX.",
+          "AlgebraLoop is a math practice site that also has some games on it, like my [tower defense](/projects/tower-defense).",
+          "It has 9 courses, from Algebra 1 to AP Calc and Linear Algebra, with about 100 units. There's no fixed list of questions. Every unit has templates that get filled in with random numbers, so you don't run out.",
         ],
       },
       {
-        title: "Testing the generator against itself",
+        title: "Making sure the questions aren't dumb",
         body: [
-          "The test suite generates thousands of problems across every unit and difficulty tier, and checks three things:",
+          "When a program writes the questions, some of them come out broken. So the tests make thousands of problems, across every unit and difficulty, and check that:",
           [
-            "the grader accepts what the generator produced",
-            "no formatting junk like 1x or x^{1} ever leaks into a prompt",
-            "no question family is secretly trivial, like one whose answer is always 5",
+            "the grader accepts the problem's own answer",
+            "nothing looks off, like 1x or x^{1}",
+            "no question is secretly free, like one where the answer is always 5",
           ],
-          "Self-consistency isn't correctness, so passing the grader isn't enough on its own; the other two checks catch problems that are technically valid but broken for a student.",
+          "The first check isn't enough on its own. A problem can grade fine and still be a bad problem.",
         ],
       },
       {
         title: "Grading",
         body: [
-          "Grading uses a locked-down math.js parser that checks the student's answer numerically at ten sample points, so 2x+3 and 3+2x, or 1/2 and 0.5, all count as correct. It handles numeric answers, expressions, equations, coordinates, select-all questions, and step-by-step proofs where you pick a reason for each step.",
+          "It checks your answer by plugging in ten different numbers. So 2x+3 and 3+2x are both right, and so are 1/2 and 0.5. It can grade numbers, expressions, equations, coordinates, select-all, and proofs where you pick the reason for each step.",
         ],
       },
       {
-        title: "Difficulty and replay",
+        title: "Difficulty",
         body: [
-          "Difficulty scales by how many reasoning steps a problem takes, not by making the numbers bigger. Multistep versions unlock once your mastery for that unit passes 40.",
-          "The generator is versioned, so a saved session always replays the exact same questions even after the templates change. A pinned-digest test catches any accidental drift.",
+          "Harder means more steps, not bigger numbers. The multistep problems unlock when your mastery in that unit goes over 40.",
+          "If you saved a session, you always get the exact same questions back, even if the templates changed after. There's a test for that too.",
         ],
       },
       {
-        title: "Calculator",
+        title: "The calculator",
         body: [
-          "A built-in calculator with two screens:",
+          "It has its own calculator with two screens:",
           [
-            "Calculate: stats distributions (normalcdf, invT, binompdf…) and matrix ops (rref, det, inverse)",
+            "Calculate: stats distributions (normalcdf, invT, binompdf…) and matrices (rref, det, inverse)",
             "Graph: the cursor snaps to zeros, turning points and intersections, and you can trace with the keyboard",
           ],
         ],
@@ -386,21 +383,23 @@ export const projectDetails: Record<string, ProjectDetails> = {
     sections: [
       {
         body: [
-          "A top-down city builder in Unity where the challenge is the traffic. You draw 2-lane and 4-lane roads, place homes, offices, shops and industry, and keep commuters moving between them without going bankrupt.",
+          "This was for a capstone project to teach people about induced demand. That's when you add more roads to fix the traffic, more people start driving, and you end up with traffic again.",
+          "You draw 2-lane and 4-lane roads, place homes, offices, shops and factories, and then everyone has to get to work. You have to keep them moving without going bankrupt.",
+          "The cars try to drive like real ones:",
           [
-            "cars follow a car-following model: a time gap to the car ahead, braking that eases in, slowing for bends, and queues that pull away in a ripple",
-            "right-of-way at every junction: the main road has priority, then priority to the right, turns across traffic yield, and no one blocks the box",
-            "traffic lights with smart timing that skips directions with no cars",
-            "drive on the left or the right, with every rule mirrored",
-            "automatic day and night, with headlights and lit windows",
+            "they keep a gap, ease into braking, slow down for bends, and pull away one by one when a queue clears",
+            "they give way properly: the main road goes first, then whoever's on the right, turning cars wait, and nobody blocks the box",
+            "smart traffic lights skip a direction if no one's there",
+            "you can drive on the left or the right, and every rule flips with it",
+            "it goes from day to night by itself, with headlights and lit windows",
           ],
         ],
       },
       {
-        title: "Built by scripts",
+        title: "Scripts make the menus",
         body: [
-          "The HUD and the main menu are generated by editor scripts from a design mockup, and the menu's backdrop city is baked from the same layout data its live traffic drives on.",
-          "Traffic changes are checked with play-mode stress tests that build awkward junctions and count crashes and stuck cars over several in-game days.",
+          "The HUD and the main menu are made by editor scripts from a design mockup. The city behind the menu is built from the same layout that its traffic drives on.",
+          "To test the driving, there are stress tests that build awkward junctions and count the crashes and stuck cars over a few in-game days.",
         ],
       },
     ],
@@ -417,36 +416,37 @@ export const projectDetails: Record<string, ProjectDetails> = {
     sections: [
       {
         body: [
-          "You're the signaller at a modern control-centre workstation over a fictional 8-zone railway around Chattanooga. There's a main line, a branch, a 125 mph high-speed line and an airport branch on a flyover.",
+          "Most train games let you drive the train. In this one you're the signaller, so you decide who goes where and who has to wait.",
+          "You sit at a control desk for a made-up railway around Chattanooga. It has 8 zones, with a main line, a branch, a 125 mph high-speed line and an airport branch on a flyover.",
         ],
       },
       {
-        title: "A real interlocking",
+        title: "The interlocking is real",
         body: [
-          "You set routes by clicking signals, and a real interlocking decides what's allowed:",
+          "You click signals to set a route, and the interlocking decides if you're allowed to:",
           [
-            "routes lock every track section and set of points they use, and only unlock section by section as the train clears",
+            "a route locks all the track and points it uses, and lets go of them bit by bit as the train clears",
             "signals show proper 4-aspect indications",
-            "cancel a route too late and approach locking holds it for two minutes, like the real thing",
+            "if you cancel a route too late, it stays locked for two minutes, like the real thing",
           ],
-          "A train describer tracks each train's headcode as it moves. The zones you're not controlling run on automatic route setting, which takes trains in timetable order and makes a train wait when a conflicting one is nearly due, so it can't deadlock.",
+          "You can see each train's headcode move along the map. The zones you're not running set their own routes. They take trains in timetable order and hold one back if another is about to cross it, so it can't deadlock.",
         ],
       },
       {
-        title: "Shifts and faults",
+        title: "Things go wrong",
         body: [
-          "Each shift is generated from a seed, so the same number always gives the same shift. Harder shifts add track circuit failures, stuck points, broken-down trains, trains missing their description, leaves on the line, and engineering possessions the timetable wasn't written around.",
-          "You phone faults in to fault control, and a call about nothing costs you points. Scoring uses the industry's own punctuality measure (arriving within 5 minutes counts as on time), weighted by train class.",
+          "Every shift comes from a seed, so the same number always gives you the same shift. The harder ones add track circuit failures, stuck points, broken-down trains, trains missing their description, leaves on the line, and engineering work the timetable didn't plan for.",
+          "You have to phone faults in, and you lose points if you call about nothing. Your score is based on punctuality like on a real railway: within 5 minutes counts as on time, and some trains matter more than others.",
         ],
       },
       {
-        title: "SO/01, the rule book",
+        title: "Yes, there's a rule book",
         body: [
-          "It ships with a playable training desk and SO/01, a 20-page rule book in the style of a real railway operating manual: 9 sections covering the train describer, signals, interlocking, regulating trains, faults and degraded working, plus appendices for the keys and a glossary. It opens in a panel right on the desk, or as a PDF to save or print.",
-          "The PDF is generated from the HTML version by a Playwright script, and tests keep it honest:",
+          "It's called SO/01 and it's 20 pages. It's written like a real railway operating manual, with 9 sections, the keys and a glossary. You can open it right on the desk or save the PDF. There's a training desk too if you don't want to read 20 pages.",
+          "Tests keep the rule book right:",
           [
-            "a test fails if the PDF and its source ever drift apart",
-            "another checks that Appendix A matches the game's actual key bindings, so the manual can't lie about the controls",
+            "one fails if the PDF doesn't match the version in the game",
+            "one fails if the keys in Appendix A aren't the game's actual keys",
           ],
         ],
       },
@@ -464,20 +464,21 @@ export const projectDetails: Record<string, ProjectDetails> = {
     sections: [
       {
         body: [
-          "A 3D tower defense game in Three.js, with no framework and every sound synthesized live.",
+          "I made this one for [AlgebraLoop](/projects/algebraloop), but you can play it right here too.",
+          "It's made with Three.js and no framework, and every sound is made live by code instead of audio files. It has:",
           [
             "20 towers, each with two upgrade paths of four tiers",
             "28 enemy types and 11 random mutations",
             "20 maps and a 50-wave campaign",
-            "bosses that split apart on death (Broodmother → 3 hydras → 6 blocks), shields, damage resistances, and hidden enemies most towers can't see",
+            "bosses that split when they die (a Broodmother turns into 3 hydras, then 6 blocks), shields, resistances, and hidden enemies most towers can't see",
           ],
         ],
       },
       {
-        title: "Difficulty that changes the game",
+        title: "Hard mode is actually different",
         body: [
-          "The four difficulties change the whole shape of the campaign, not just a stat multiplier. The top one, Ruin, takes away board space, sight and choices instead of adding health.",
-          "Balance was tuned against measured win rates. Beating a route unlocks a sandbox mode.",
+          "The four difficulties don't just give enemies more health. The top one is called Ruin, and it takes things away from you instead: board space, sight and choices.",
+          "I balanced it with measured win rates instead of guessing. If you beat a route, you unlock sandbox mode on it.",
         ],
       },
     ],
@@ -489,19 +490,19 @@ export const projectDetails: Record<string, ProjectDetails> = {
     sections: [
       {
         body: [
-          "A banking dashboard of about 2k lines, built with Next.js 16, React 19 and Tailwind, connected to a Go Fiber REST API. Users can register, log in, check their balance, deposit and withdraw, transfer money to other users by username, and search their transaction history. The Cards, Payments and Settings screens are UI only.",
+          "It's about 2k lines, with Next.js 16, React 19 and Tailwind in front and a Go Fiber API behind it. You can sign up, check your balance, deposit, withdraw, send money to someone by username, and search your history. The Cards, Payments and Settings screens are just for show.",
         ],
       },
       {
-        title: "Auth",
+        title: "Logging in",
         body: [
-          "Auth uses short-lived JWT access tokens plus refresh tokens. The API client refreshes the session silently when a token expires. If several requests fail at the same moment, they wait in a queue and retry once the new token comes back, instead of each one firing its own refresh call.",
+          "You get a short-lived JWT and a refresh token. When the short one runs out, the app gets a new one without you noticing. If a few requests fail at the same time, they wait in line for the one new token instead of all asking for their own.",
         ],
       },
       {
-        title: "Deployment",
+        title: "Deploying it",
         body: [
-          "Every push to main runs GitHub Actions, which builds a multi-stage Docker image (running as a non-root user) and ships it to a VPS over SSH.",
+          "Every push to main runs GitHub Actions, which builds a Docker image (not running as root) and sends it to a VPS over SSH.",
         ],
       },
     ],

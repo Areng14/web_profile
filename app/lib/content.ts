@@ -18,7 +18,7 @@ export const skills: ApiSkill[] = [
     id: "python",
     skillName: "Python",
     description:
-      "My go-to for tools and automation: a Discord bot with a fine-tuned ML model, desktop apps, custom image formats, and the model pipeline in BeePEE.",
+      "My go-to for everything. If Arduino let me use it, the C++ card wouldn't exist.",
     color: "#4B8BBE",
     gradientColor: ["#3776AB", "#FFD43B"],
     gradientAngle: 45,
@@ -29,7 +29,7 @@ export const skills: ApiSkill[] = [
     id: "javascript",
     skillName: "JavaScript",
     description:
-      "The logic behind my Electron apps, plus framework-free browser games: a 3D tower defense and a railway signalling sim.",
+      "Types? We don't need types where we're going. {} + [] = idk",
     color: "#F7DF1E",
     gradientColor: ["#F7DF1E", "#C9A227"],
     gradientAngle: 45,
@@ -40,7 +40,7 @@ export const skills: ApiSkill[] = [
     id: "java",
     skillName: "Java",
     description:
-      "Game logic for a Minecraft minigames server: KitPVP Duels and Extreme Hide and Seek.",
+      "I don't get paid $127,500 a year, write banking systems, or code remote controls. It's here for CSA and Minecraft.",
     color: "#E76F00",
     gradientColor: ["#E76F00", "#B07219"],
     gradientAngle: 45,
@@ -51,7 +51,7 @@ export const skills: ApiSkill[] = [
     id: "go",
     skillName: "Go",
     description:
-      "Backend services on Go Fiber: SmartLung's multi-tenant health API and the bank app's REST API.",
+      "Great for backends because it's fast, but I can't be fast enough with all the if err != nil.",
     color: "#00ADD8",
     gradientColor: ["#00ADD8", "#007D9C"],
     gradientAngle: 45,
@@ -62,7 +62,7 @@ export const skills: ApiSkill[] = [
     id: "cpp",
     skillName: "C++",
     description:
-      "Embedded firmware: SmartLung's ESP32-S3 touchscreen UI and sensor drivers, and an Arduino water quality monitor.",
+      "I legit had to learn this because of Arduino. I would've done Python if I could, I'm not even joking.",
     color: "#659AD2",
     gradientColor: ["#659AD2", "#00599C"],
     gradientAngle: 45,
@@ -73,7 +73,7 @@ export const skills: ApiSkill[] = [
     id: "swift",
     skillName: "Swift",
     description:
-      "Picking up native Apple development. Nothing shipped yet.",
+      "I learned it, but I have no intentions of making an iOS app.",
     color: "#F05138",
     gradientColor: ["#F05138", "#C1352A"],
     gradientAngle: 45,
@@ -84,7 +84,7 @@ export const skills: ApiSkill[] = [
     id: "csharp",
     skillName: "C#",
     description:
-      "Gameplay code for a Unity traffic sim: car following, right-of-way at junctions, and editor tools that build its scenes and bake its art.",
+      "It's for Unity. Yes, I might need to feed it money one day, but my games are small so I'm good.",
     color: "#9B4F96",
     gradientColor: ["#9B4F96", "#68217A"],
     gradientAngle: 45,
@@ -97,7 +97,7 @@ export const skills: ApiSkill[] = [
     id: "electron",
     skillName: "Electron",
     description:
-      "Cross-platform desktop apps with installers, auto-updates and crash reporting.",
+      "WHAT IF IT SHIPS A WHOLE BROWSER? Does the app work? Ok, case closed.",
     color: "#9FEAF9",
     gradientColor: ["#2B2E3A", "#47848F"],
     gradientAngle: 45,
@@ -108,7 +108,7 @@ export const skills: ApiSkill[] = [
     id: "nodejs",
     skillName: "Node.js",
     description:
-      "The backend side of my apps: file handling, child processes, packaging and build tooling.",
+      "Desktop JS, which I love because I get to use desktop.",
     color: "#5FA04E",
     gradientColor: ["#3C873A", "#215732"],
     gradientAngle: 45,
@@ -119,7 +119,7 @@ export const skills: ApiSkill[] = [
     id: "nextjs",
     skillName: "Next.js",
     description:
-      "React and TypeScript on the web: this site and SmartLung's clinician dashboard.",
+      "This site runs on it, so if you can read this, it works.",
     color: "#FFFFFF",
     gradientColor: ["#444444", "#000000"],
     gradientAngle: 45,
@@ -130,7 +130,7 @@ export const skills: ApiSkill[] = [
     id: "unity",
     skillName: "Unity",
     description:
-      "A 2D city traffic game in Unity 6 with URP, built for desktop and the browser.",
+      "I used a whole game engine to make cars wait at a junction.",
     color: "#FFFFFF",
     gradientColor: ["#3A3A3A", "#000000"],
     gradientAngle: 45,
@@ -143,7 +143,7 @@ export const skills: ApiSkill[] = [
     id: "docker",
     skillName: "Docker",
     description:
-      "Small multi-stage images, like SmartLung's ~8 MB API, and automated deploys to a VPS with GitHub Actions.",
+      "It works on my machine, so I shipped the machine.",
     color: "#2496ED",
     gradientColor: ["#2496ED", "#1D63ED"],
     gradientAngle: 45,
@@ -156,7 +156,7 @@ export const skills: ApiSkill[] = [
     id: "adobe",
     skillName: "Adobe",
     description:
-      "Photoshop and Illustrator for logos, icons and UI assets.",
+      "Logos and icons, for the low price of a subscription I can never escape.",
     color: "#FF3B30",
     gradientColor: ["#FF0000", "#990000"],
     gradientAngle: 45,
@@ -167,29 +167,29 @@ export const skills: ApiSkill[] = [
 
 export const projects: ApiProject[] = [
   {
+    id: "20",
+    name: "BrowserQuiz",
+    kind: "Web app",
+    platform: "Browser",
+    description:
+      "A quiz and exam app for CS and math classes. Students write real code and it gets graded almost instantly. My school ran its AP CS midterms on it.",
+    gradientColor: ["#22C55E", "#0EA5E9"],
+    gradientAngle: 45,
+    gitRepo: "Areng14/BrowserQuiz",
+    skillId: ["javascript", "nodejs", "python", "docker"],
+    hasUsers: true,
+  },
+  {
     id: "9",
     name: "BeePEE",
     kind: "Desktop app",
     platform: "Windows · Linux",
     description:
-      "A desktop editor for making custom Portal 2 Puzzle Maker items (via BEEmod). One button turns level geometry into a real game model.",
+      "An editor for making your own Portal 2 puzzle items with BEEmod. Give it some level geometry, press one button, and you get a real game model.",
     gradientColor: ["#E3C83A", "#D88D5E"],
     gradientAngle: 45,
     gitRepo: "BeemodTools/BeePEE",
     skillId: ["electron", "javascript", "nodejs", "python"],
-    hasUsers: true,
-  },
-  {
-    id: "20",
-    name: "BrowserQuiz",
-    kind: "Web app",
-    platform: "Browser",
-    description: "A self-hosted quiz and exam app for CS and math classes.",
-    gradientColor: ["#22C55E", "#0EA5E9"],
-    gradientAngle: 45,
-    gitRepo: "Areng14/BrowserQuiz",
-    // Node.js server and vanilla JS front end, a Python code runner, shipped as Docker images
-    skillId: ["javascript", "nodejs", "python", "docker"],
     hasUsers: true,
   },
   {
@@ -198,7 +198,7 @@ export const projects: ApiProject[] = [
     kind: "IoT platform",
     platform: "ESP32 · Web",
     description:
-      "A proof-of-concept breathing trainer for elderly patients, built for WICO 2026: an ESP32 touchscreen device reading real pressure and pulse-ox sensors, a Go API that verifies each device by its signature, and a Next.js dashboard for clinicians.",
+      "A breathing trainer for older patients that I made with a team for WICO 2026. The patient gets a touchscreen device that reads their breath and pulse, and the clinic gets a dashboard. It's a prototype.",
     gradientColor: ["#659AD2", "#00ADD8"],
     gradientAngle: 45,
     gitRepo: "",
@@ -211,7 +211,7 @@ export const projects: ApiProject[] = [
     kind: "IoT device",
     platform: "Arduino · Telegram",
     description:
-      "Clean water for a rural school in Thailand: a sponsored filter system with a solar-powered pump, plus an Arduino monitor that reports pH, TDS and turbidity over Telegram.",
+      "Clean water for a rural school in Thailand. Sponsors paid for a filter and a solar pump, and I built an Arduino monitor that sends water readings over Telegram.",
     gradientColor: ["#659AD2", "#26A5E4"],
     gradientAngle: 45,
     gitRepo: "",
@@ -224,7 +224,7 @@ export const projects: ApiProject[] = [
     kind: "Discord bot",
     platform: "Discord",
     description:
-      "The Discord bot for the BeemodTools community. It catches scams with a fine-tuned DistilBERT model and triages BeePEE crash reports with an AI agent.",
+      "The Discord bot for the BeemodTools server. It catches scams with a model I fine-tuned, and an AI agent sorts BeePEE's crash reports.",
     gradientColor: ["#4B8BBE", "#5865F2"],
     gradientAngle: 45,
     gitRepo: "",
@@ -237,7 +237,7 @@ export const projects: ApiProject[] = [
     kind: "Web app",
     platform: "Browser",
     description:
-      "Math practice from Algebra 1 to AP Calc, with every problem generated and graded in the browser. Tests generate thousands of problems to keep the grader honest.",
+      "Math practice from Algebra 1 to AP Calc. It makes every problem itself and grades it too, so you don't run out.",
     gradientColor: ["#6366F1", "#8B5CF6"],
     gradientAngle: 45,
     gitRepo: "",
@@ -249,7 +249,7 @@ export const projects: ApiProject[] = [
     kind: "Game",
     platform: "Browser",
     description:
-      "A calm city builder about traffic: draw roads, place homes and workplaces, and time the lights while commuters follow real right-of-way rules.",
+      "A chill city builder about why more roads don't always fix traffic. Draw roads, place homes and jobs, time the lights, and try not to go bankrupt.",
     gradientColor: ["#2D6CDF", "#11AD97"],
     gradientAngle: 45,
     gitRepo: "",
@@ -262,7 +262,7 @@ export const projects: ApiProject[] = [
     kind: "Game",
     platform: "Browser",
     description:
-      "Be the signaller for a fictional 8-zone railway, with a real interlocking deciding which routes are allowed. Ships with a 20-page rule book that tests keep in sync with the game.",
+      "You're the signaller for a made-up railway with 8 zones. A real interlocking decides which routes you can set. It comes with a 20-page rule book, for some reason.",
     gradientColor: ["#F59E0B", "#DC2626"],
     gradientAngle: 45,
     gitRepo: "",
@@ -275,7 +275,7 @@ export const projects: ApiProject[] = [
     kind: "Game",
     platform: "Browser",
     description:
-      "A 3D tower defense in Three.js with 20 towers, 28 enemy types and a 50-wave campaign. Balance is tuned against measured win rates.",
+      "A 3D tower defense with 20 towers, 28 enemy types and 50 waves. The hardest mode takes things away from you instead of just adding health.",
     gradientColor: ["#10B981", "#0EA5E9"],
     gradientAngle: 45,
     gitRepo: "",
@@ -288,7 +288,7 @@ export const projects: ApiProject[] = [
     kind: "Web app",
     platform: "Web",
     description:
-      "A full-stack banking app: sign up, deposit, withdraw and send money to other users. Next.js on a Go backend with JWT auth, deployed with Docker.",
+      "A full banking app where you can sign up, deposit, withdraw and send money to other users. The money isn't real.",
     gradientColor: ["#00ADD8", "#2496ED"],
     gradientAngle: 45,
     gitRepo: "",
@@ -302,7 +302,7 @@ export const projects: ApiProject[] = [
     kind: "Desktop app",
     platform: "Desktop",
     description:
-      "The original Python editor for BEEmod item packages, with plugin support in v3.",
+      "My first editor for BEEmod packages, made in Python. v3 even had plugins.",
     gradientColor: ["rgb(217, 211, 43)", "rgb(216, 141, 94)"],
     gradientAngle: 45,
     gitRepo: "BeePackageEditor",
@@ -316,7 +316,7 @@ export const projects: ApiProject[] = [
     kind: "Desktop app",
     platform: "Desktop",
     description:
-      "Runs a batch of scripts at once so teachers can mass-grade student assignments, and warns when a script uses weird imports.",
+      "Runs a whole pile of student scripts at once so teachers can grade them in one go. It warns you if a script imports something weird.",
     gradientColor: ["rgb(30, 192, 70)", "rgb(72, 99, 52)"],
     gradientAngle: 45,
     gitRepo: "TestRunner",
@@ -330,7 +330,7 @@ export const projects: ApiProject[] = [
     kind: "File format",
     platform: "Python",
     description:
-      "An image format made entirely of whitespace. Spaces and tabs encode RGB values, and a newline starts the next row.",
+      "An image format made only of whitespace. Spaces and tabs are the RGB values, and a new line starts the next row. The file just looks empty.",
     gradientColor: ["rgb(35, 71, 169)", "rgb(45, 151, 163)"],
     gradientAngle: 45,
     gitRepo: "blank",
@@ -344,11 +344,13 @@ export const projects: ApiProject[] = [
     kind: "Automation",
     platform: "Desktop",
     description:
-      "A macro that drives trains in Stepford County Railway on its own. It reads the HUD with OCR and decides what to press.",
+      "Drives trains by itself in Stepford County Railway. It reads the screen with OCR and decides what to press.",
     gradientColor: ["rgb(35, 111, 173)", "rgb(40, 44, 121)"],
     gradientAngle: 45,
     gitRepo: "scr-ato",
     skillId: ["python"],
+    graveyard: true,
+    causeOfDeath: "Lack of motivation",
   },
   {
     id: "5",
@@ -356,7 +358,7 @@ export const projects: ApiProject[] = [
     kind: "File format",
     platform: "Python",
     description:
-      "A vector image format that draws with math functions, defined in its own small language.",
+      "An image format where you draw everything with math functions, in a small language I made up for it.",
     gradientColor: ["rgb(80, 35, 169)", "rgb(155, 45, 163)"],
     gradientAngle: 45,
     gitRepo: "GraphIMG",
@@ -370,7 +372,7 @@ export const projects: ApiProject[] = [
     kind: "Website",
     platform: "Web",
     description:
-      "This site. Next.js with no backend, filterable projects and animated transitions.",
+      "This site. It's made with Next.js, and I can fix a typo from my own admin panel without redeploying it.",
     gradientColor: ["rgb(182, 37, 88)", "rgb(140, 49, 185)"],
     gradientAngle: 45,
     gitRepo: "web_profile",
@@ -382,7 +384,7 @@ export const projects: ApiProject[] = [
     kind: "Desktop app",
     platform: "Desktop",
     description:
-      "A work-in-progress desktop chat app built with Electron.",
+      "A desktop chat app made with Electron. Never got finished.",
     gradientColor: ["rgb(157, 95, 33)", "rgb(177, 48, 109)"],
     gradientAngle: 45,
     gitRepo: "",
@@ -396,7 +398,7 @@ export const projects: ApiProject[] = [
     kind: "Game server",
     platform: "Minecraft",
     description:
-      "A Minecraft minigames server with game logic in Java, including KitPVP Duels and Extreme Hide and Seek.",
+      "A Minecraft minigames server with the games coded in Java, like KitPVP Duels and Extreme Hide and Seek.",
     gradientColor: ["rgb(0, 151, 161)", "rgb(164, 0, 153)"],
     gradientAngle: 45,
     gitRepo: "",
@@ -410,7 +412,7 @@ export const projects: ApiProject[] = [
     kind: "CLI tool",
     platform: "Python",
     description:
-      "Turns an MP3 into a video of a cube bouncing to the beat. Bass sets its size, treble rounds its corners and volume controls how bright it glows.",
+      "Turns an MP3 into a video of a cube bouncing to the beat. Bass makes it bigger, treble rounds its corners, and louder parts make it glow more.",
     gradientColor: ["#4B8BBE", "#A855F7"],
     gradientAngle: 45,
     gitRepo: "",
@@ -424,7 +426,7 @@ export const projects: ApiProject[] = [
     kind: "CLI tool",
     platform: "Terminal",
     description:
-      "A toy cipher that pads a message with random characters at prime positions, then shifts, reverses and XORs it over key-driven rounds before shuffling the result. It decrypts every message before handing it over to prove it round-trips.",
+      "A toy cipher. It hides your message between random characters, then shifts, reverses, XORs and shuffles it. It decrypts every message before giving it to you, to make sure you can get it back.",
     gradientColor: ["#4B8BBE", "#10B981"],
     gradientAngle: 45,
     gitRepo: "",

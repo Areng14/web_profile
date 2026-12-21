@@ -6,7 +6,7 @@ import { fetchProjectsForDisplay, fetchSkillStyles } from "../lib/data";
 
 export const metadata: Metadata = {
   title: "Cutting Room Floor",
-  description: "Older projects that were finished, replaced or left behind",
+  description: "Old projects that are done, got replaced, or I gave up on",
 };
 
 export default async function CuttingRoomFloor() {
@@ -32,7 +32,7 @@ export default async function CuttingRoomFloor() {
             <TombstoneIcon className="mx-auto h-10 w-10 text-slate-500" />
             <h1 className="mt-4 text-3xl font-bold text-white sm:text-4xl md:text-5xl">Cutting Room Floor</h1>
             <p className="mx-auto mt-3 max-w-xl text-slate-400">
-              Older projects that were finished, replaced or left behind. Kept here for the record.
+              Old projects that are done, got replaced, or I gave up on. I&apos;m keeping them here anyway.
             </p>
           </div>
 

@@ -16,7 +16,7 @@ const geistMono = localFont({
 
 export const metadata: Metadata = {
   title: "Areng",
-  description: "Software developer building desktop tools, web apps, bots and games.",
+  description: "I make desktop tools, web apps, bots and games in my free time.",
 };
 
 export default function RootLayout({
