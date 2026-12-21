@@ -51,7 +51,7 @@ const OLD_TEXT: {
     "17": { description: "ba114a213844" }, // Chaos Encryptor
   },
 };
-// The placeholder BrowserQuiz draft that an earlier preview build may have added
+// The placeholder BrowserQuiz draft that earlier builds added
 const OLD_BROWSERQUIZ_DRAFT = "21188d554b3b";
 
 const fingerprint = (text: string) =>
