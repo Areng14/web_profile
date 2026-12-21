@@ -180,6 +180,19 @@ export const projects: ApiProject[] = [
     hasUsers: true,
   },
   {
+    id: "20",
+    name: "BrowserQuiz",
+    kind: "Web app",
+    platform: "Browser",
+    description: "A self-hosted quiz and exam app for CS and math classes.",
+    gradientColor: ["#22C55E", "#0EA5E9"],
+    gradientAngle: 45,
+    gitRepo: "Areng14/BrowserQuiz",
+    // Node.js server and vanilla JS front end, a Python code runner, shipped as Docker images
+    skillId: ["javascript", "nodejs", "python", "docker"],
+    hasUsers: true,
+  },
+  {
     id: "16",
     name: "SmartLung",
     kind: "IoT platform",

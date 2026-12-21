@@ -1,5 +1,5 @@
 import postgres from "postgres";
-import { seedProjectRecords, seedSkillRecords } from "../seed";
+import { LATER_PROJECT_IDS, seedProjectRecords, seedSkillRecords } from "../seed";
 
 // Creates the tables if they don't exist and fills them with the launch content once.
 // Safe to run on every deploy: it never touches existing rows, and a "seeded" marker
@@ -72,7 +72,7 @@ export async function setupDatabase(url: string, log: (msg: string) => void = co
 
       const [{ count: projectCount }] = await sql<{ count: number }[]>`SELECT count(*)::int AS count FROM projects`;
       if (projectCount === 0) {
-        for (const p of seedProjectRecords()) {
+        for (const p of seedProjectRecords().filter((p) => !LATER_PROJECT_IDS.includes(p.id))) {
           await sql`
             INSERT INTO projects (id, slug, name, kind, platform, description, repo, play_url, has_users,
               prototype, graveyard, cause_of_death, skill_ids, stack, writeup, images, position)
@@ -85,6 +85,40 @@ export async function setupDatabase(url: string, log: (msg: string) => void = co
       }
 
       await sql`INSERT INTO admin_settings (key, value) VALUES ('seeded', now()::text) ON CONFLICT (key) DO NOTHING`;
+    }
+
+    // Projects added after launch arrive once each, as drafts at the end of the list. A
+    // marker per project means trashing or deleting one in the panel never brings it back,
+    // and a project already there under the same id or slug is left alone.
+    for (const p of seedProjectRecords().filter((p) => LATER_PROJECT_IDS.includes(p.id))) {
+      const marker = `added:${p.id}`;
+      const [added] = await sql`SELECT 1 FROM admin_settings WHERE key = ${marker}`;
+      const [existing] = added ? [] : await sql`SELECT 1 FROM projects WHERE id = ${p.id} OR slug = ${p.slug}`;
+      if (!added && !existing) {
+        await sql`
+          INSERT INTO projects (id, slug, name, kind, platform, description, repo, play_url, has_users,
+            prototype, graveyard, cause_of_death, skill_ids, stack, writeup, images, position, draft)
+          VALUES (${p.id}, ${p.slug}, ${p.name}, ${p.kind}, ${p.platform}, ${p.description}, ${p.repo},
+            ${p.playUrl}, ${p.hasUsers}, ${p.prototype}, ${p.graveyard}, ${p.causeOfDeath},
+            ${sql.array(p.skillIds)}, ${sql.array(p.stack)}, ${p.writeup},
+            ${sql.json(p.images as unknown as postgres.JSONValue)},
+            (SELECT coalesce(max(position), -1) + 1 FROM projects), true)`;
+        log(`Added ${p.name} as a draft`);
+      }
+      if (!added) {
+        await sql`INSERT INTO admin_settings (key, value) VALUES (${marker}, now()::text) ON CONFLICT (key) DO NOTHING`;
+      }
+
+      // Skill tags filled in after a draft already arrived without them: copied once, and only onto a
+      // draft that still has none, so tags set in the panel are never overwritten
+      const skillsMarker = `skills:${p.id}`;
+      const [skillsDone] = await sql`SELECT 1 FROM admin_settings WHERE key = ${skillsMarker}`;
+      if (!skillsDone && p.skillIds.length) {
+        await sql`
+          UPDATE projects SET skill_ids = ${sql.array(p.skillIds)}, updated_at = now()
+          WHERE id = ${p.id} AND draft AND cardinality(skill_ids) = 0`;
+        await sql`INSERT INTO admin_settings (key, value) VALUES (${skillsMarker}, now()::text) ON CONFLICT (key) DO NOTHING`;
+      }
     }
   } finally {
     await sql.end();

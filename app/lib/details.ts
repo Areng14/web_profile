@@ -21,6 +21,53 @@ export interface ProjectDetails {
 }
 
 export const projectDetails: Record<string, ProjectDetails> = {
+  // BrowserQuiz. Ships as a draft (see app/lib/db/setup.ts): the placeholder sections
+  // get written in the admin panel before it's published.
+  "20": {
+    images: [
+      { src: "/misc/projects/browserquiz-classroom.webp", alt: "A class taking the AP CSP semester 1 exam, with the join code on the projector" },
+      { src: "/misc/projects/browserquiz-carpark-question.webp", alt: "A student choosing between code answers on a car park pricing question" },
+      { src: "/misc/projects/browserquiz-pseudocode-question.webp", alt: "A multiple choice question on AP pseudocode list operations" },
+      { src: "/misc/projects/browserquiz-counter-question.webp", alt: "A student working through a question about a Counter class" },
+      { src: "/misc/projects/browserquiz-tank-question.webp", alt: "A code question about a water tank class" },
+      { src: "/misc/projects/browserquiz-check-your-work.webp", alt: "The Check your work screen: every question answered, a few flagged for review" },
+      { src: "/misc/projects/browserquiz-teacher-grading.webp", alt: "The teacher grading on a laptop during the exam" },
+    ],
+    sections: [
+      {
+        title: "Where it's used",
+        body: ["The AP CSA and AP CSP semester 1 midterms ran on BrowserQuiz."],
+      },
+      {
+        title: "Why I built it",
+        body: ["**TODO:** your story goes here."],
+      },
+      {
+        title: "What it does",
+        body: [
+          [
+            "code questions graded by hidden tests",
+            "10 question types",
+            "exam lockdown and a live dashboard",
+            "instant grading",
+          ],
+        ],
+      },
+      {
+        title: "Result",
+        body: ["**TODO:** the teacher's take on instant grading, quoted if they're OK with it."],
+      },
+      {
+        title: "Under the hood",
+        body: ["**TODO:** the stack, the sandboxed code runners and per-teacher encryption."],
+      },
+      {
+        title: "Links",
+        body: ["**TODO:** a demo link, if there's one to share. The repository is linked at the top of the page."],
+      },
+    ],
+  },
+
   // BeePEE
   "9": {
     images: [
