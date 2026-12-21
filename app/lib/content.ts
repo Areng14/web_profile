@@ -18,7 +18,7 @@ export const skills: ApiSkill[] = [
     id: "python",
     skillName: "Python",
     description:
-      "My go-to. BeeBOT, the model maker in BeePEE, weird image formats and a bunch of small tools.",
+      "My go-to for everything. If Arduino let me use it, the C++ card wouldn't exist.",
     color: "#4B8BBE",
     gradientColor: ["#3776AB", "#FFD43B"],
     gradientAngle: 45,
@@ -29,7 +29,7 @@ export const skills: ApiSkill[] = [
     id: "javascript",
     skillName: "JavaScript",
     description:
-      "BrowserQuiz, my Electron apps, and the browser games: the tower defense and the train one.",
+      "Types? We don't need types where we're going. {} + [] = idk",
     color: "#F7DF1E",
     gradientColor: ["#F7DF1E", "#C9A227"],
     gradientAngle: 45,
@@ -51,7 +51,7 @@ export const skills: ApiSkill[] = [
     id: "go",
     skillName: "Go",
     description:
-      "For backends. SmartLung's API and the bank app's API are both Go, with Fiber.",
+      "Great for backends because it's fast, but I can't be fast enough with all the if err != nil.",
     color: "#00ADD8",
     gradientColor: ["#00ADD8", "#007D9C"],
     gradientAngle: 45,
@@ -62,7 +62,7 @@ export const skills: ApiSkill[] = [
     id: "cpp",
     skillName: "C++",
     description:
-      "Code for actual hardware: SmartLung's touchscreen device and the water monitor.",
+      "I legit had to learn this because of Arduino. I would've done Python if I could, I'm not even joking.",
     color: "#659AD2",
     gradientColor: ["#659AD2", "#00599C"],
     gradientAngle: 45,
@@ -73,7 +73,7 @@ export const skills: ApiSkill[] = [
     id: "swift",
     skillName: "Swift",
     description:
-      "Still learning this one. Nothing shipped yet.",
+      "I learned it, but I have no intentions of making an iOS app.",
     color: "#F05138",
     gradientColor: ["#F05138", "#C1352A"],
     gradientAngle: 45,
@@ -84,7 +84,7 @@ export const skills: ApiSkill[] = [
     id: "csharp",
     skillName: "C#",
     description:
-      "Traffic Sim is all C#: how cars follow each other, who goes first at a junction, and the editor tools that build its scenes.",
+      "It's for Unity. Yes, I might need to feed it money one day, but my games are small so I'm good.",
     color: "#9B4F96",
     gradientColor: ["#9B4F96", "#68217A"],
     gradientAngle: 45,
@@ -97,7 +97,7 @@ export const skills: ApiSkill[] = [
     id: "electron",
     skillName: "Electron",
     description:
-      "Desktop apps, with installers, auto-updates and crash reports.",
+      "WHAT IF IT SHIPS A WHOLE BROWSER? Does the app work? Ok, case closed.",
     color: "#9FEAF9",
     gradientColor: ["#2B2E3A", "#47848F"],
     gradientAngle: 45,
@@ -108,7 +108,7 @@ export const skills: ApiSkill[] = [
     id: "nodejs",
     skillName: "Node.js",
     description:
-      "BrowserQuiz's server, and the parts of my desktop apps you don't see, like file handling and build tools.",
+      "Desktop JS, which I love because I get to use desktop.",
     color: "#5FA04E",
     gradientColor: ["#3C873A", "#215732"],
     gradientAngle: 45,
@@ -119,7 +119,7 @@ export const skills: ApiSkill[] = [
     id: "nextjs",
     skillName: "Next.js",
     description:
-      "This site, AlgebraLoop and SmartLung's dashboard.",
+      "This site runs on it, so if you can read this, it works.",
     color: "#FFFFFF",
     gradientColor: ["#444444", "#000000"],
     gradientAngle: 45,
@@ -130,7 +130,7 @@ export const skills: ApiSkill[] = [
     id: "unity",
     skillName: "Unity",
     description:
-      "Traffic Sim, a 2D city game in Unity 6. It runs on desktop and in the browser.",
+      "I used a whole game engine to make cars wait at a junction.",
     color: "#FFFFFF",
     gradientColor: ["#3A3A3A", "#000000"],
     gradientAngle: 45,
@@ -143,7 +143,7 @@ export const skills: ApiSkill[] = [
     id: "docker",
     skillName: "Docker",
     description:
-      "How I ship servers. BrowserQuiz runs on it, and SmartLung's API fits in about 8 MB.",
+      "It works on my machine, so I shipped the machine.",
     color: "#2496ED",
     gradientColor: ["#2496ED", "#1D63ED"],
     gradientAngle: 45,
@@ -156,7 +156,7 @@ export const skills: ApiSkill[] = [
     id: "adobe",
     skillName: "Adobe",
     description:
-      "Photoshop and Illustrator for logos, icons and UI stuff.",
+      "Logos and icons, for the low price of a subscription I can never escape.",
     color: "#FF3B30",
     gradientColor: ["#FF0000", "#990000"],
     gradientAngle: 45,

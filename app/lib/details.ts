@@ -330,7 +330,7 @@ export const projectDetails: Record<string, ProjectDetails> = {
     sections: [
       {
         body: [
-          "AlgebraLoop started because my friends and I wanted somewhere to put free browser games, like my [tower defense](/projects/tower-defense). The math part is real though.",
+          "AlgebraLoop is a math practice site that also has some games on it, like my [tower defense](/projects/tower-defense).",
           "It has 9 courses, from Algebra 1 to AP Calc and Linear Algebra, with about 100 units. There's no fixed list of questions. Every unit has templates that get filled in with random numbers, so you don't run out.",
         ],
       },
