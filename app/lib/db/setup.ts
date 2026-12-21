@@ -1,5 +1,6 @@
 import postgres from "postgres";
 import { seedProjectRecords, seedSkillRecords } from "../seed";
+import { applyRewrite } from "./rewrite";
 
 // Creates the tables if they don't exist and fills them with the launch content once.
 // Safe to run on every deploy: it never touches existing rows, and a "seeded" marker
@@ -86,6 +87,8 @@ export async function setupDatabase(url: string, log: (msg: string) => void = co
 
       await sql`INSERT INTO admin_settings (key, value) VALUES ('seeded', now()::text) ON CONFLICT (key) DO NOTHING`;
     }
+
+    await applyRewrite(sql, log);
   } finally {
     await sql.end();
   }

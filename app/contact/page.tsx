@@ -7,7 +7,7 @@ import { contact } from "../lib/content";
 export const generateMetadata = async (): Promise<Metadata> => {
   return {
     title: "Contact",
-    description: "How to contact me",
+    description: "Where to message me",
   };
 };
 
@@ -60,7 +60,7 @@ export default function Contact() {
         <ImageSlider imgs={banner} controls={false} />
         <div className="relative z-10 mx-auto w-full max-w-2xl px-6 pb-10 sm:px-8">
           <p className="mb-2 text-sm font-medium uppercase tracking-widest text-accent/90">
-            Get in touch
+            Say hi
           </p>
           <h1 className="text-4xl font-bold text-white drop-shadow-lg sm:text-5xl">Contact</h1>
         </div>
@@ -69,8 +69,8 @@ export default function Contact() {
       <section className="border-t border-white/[0.06] py-12 sm:py-16">
         <div className="mx-auto max-w-2xl px-6 sm:px-8">
           <p className="text-slate-400">
-            Got a project in mind or a question about something I&apos;ve built? Reach out
-            wherever&apos;s easiest.
+            Got a project idea, or a question about something I made? Message me on whichever
+            one&apos;s easiest.
           </p>
 
           <ul className="mt-8 space-y-3">
@@ -138,11 +138,11 @@ export default function Contact() {
           </ul>
 
           <p className="mt-10 text-sm text-slate-500">
-            Want to look around first? Check out my{" "}
+            Want to look around first? Here&apos;s my{" "}
             <Link href="/#projects" className="text-accent underline-offset-2 hover:underline">
               projects
             </Link>{" "}
-            or the{" "}
+            and the{" "}
             <Link href="/about" className="text-accent underline-offset-2 hover:underline">
               about
             </Link>{" "}

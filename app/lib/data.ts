@@ -12,6 +12,10 @@ import type { ApiProject, ApiSkill, Project, ProjectRecord, SkillRecord } from "
 
 export const CONTENT_TAG = "content";
 
+// Cached content outlives a deploy. Bump this when a deploy changes the database itself
+// (see db/rewrite.ts), so the new build doesn't serve what was cached before.
+const CONTENT_VERSION = "2026-12";
+
 // The shared list leaves writeups out so this cache entry stays small (Next skips caching
 // entries over 2 MB); each project page caches its own record
 type ProjectSummary = Omit<ProjectRecord, "writeup">;
@@ -73,7 +77,7 @@ const loadContent = unstable_cache(
     ]);
     return { skills: skills as SkillRecord[], projects };
   },
-  ["site-content"],
+  ["site-content", CONTENT_VERSION],
   { tags: [CONTENT_TAG] },
 );
 
@@ -153,7 +157,7 @@ const loadProjectRecord = unstable_cache(
     delete record.draft;
     return record as ProjectRecord;
   },
-  ["project-record"],
+  ["project-record", CONTENT_VERSION],
   { tags: [CONTENT_TAG] },
 );
 

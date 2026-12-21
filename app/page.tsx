@@ -59,27 +59,26 @@ export default async function Home() {
         <div className="relative z-10 mx-auto w-full max-w-[1600px] px-8 pb-40 pt-28 sm:px-12 sm:pb-44 sm:pt-32 lg:px-20 lg:pb-52 lg:pt-40 pointer-events-none">
           <div className="max-w-2xl pointer-events-auto">
             <p className="mb-3 text-sm font-medium uppercase tracking-widest text-accent/90 sm:text-base">
-              Software Developer
+              I make software
             </p>
             <h1 className="mb-4 text-4xl font-bold leading-tight text-white drop-shadow-lg sm:text-5xl md:text-6xl lg:text-7xl">
               Areng
             </h1>
             <p className="mb-8 max-w-lg text-base leading-relaxed text-slate-300 drop-shadow sm:text-lg">
-              I build tools and apps in my free time, from the small and quirky to the genuinely useful.
-              Clean code and readable projects matter to me.
+              I make stuff in my free time. Some of it is dumb, some of it people actually use.
             </p>
             <div className="flex flex-wrap gap-3">
               <Link
                 href="#projects"
                 className="inline-flex items-center justify-center rounded-xl bg-accent px-6 py-3 text-sm font-semibold text-white transition hover:bg-accent-hover focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2 focus:ring-offset-background"
               >
-                View Projects
+                See my projects
               </Link>
               <Link
                 href="/about"
                 className="inline-flex items-center justify-center rounded-xl border border-slate-500/60 bg-white/5 px-6 py-3 text-sm font-medium text-slate-200 backdrop-blur-sm transition hover:border-slate-400 hover:bg-white/10"
               >
-                About Me
+                About me
               </Link>
             </div>
           </div>
@@ -94,7 +93,7 @@ export default async function Home() {
               Projects
             </h2>
             <p className="mx-auto mt-3 max-w-xl text-slate-400">
-              Things I&apos;ve built. Filter by technology or search by name.
+              Stuff I&apos;ve made. Pick a language to filter it, or just search.
             </p>
           </div>
 
@@ -109,7 +108,7 @@ export default async function Home() {
               className="inline-flex items-center gap-2 rounded-xl border border-white/[0.06] bg-card-bg px-5 py-3 text-sm font-medium text-slate-300 transition-colors hover:border-white/20 hover:text-white"
             >
               <TombstoneIcon className="h-4 w-4" />
-              Browse the cutting room floor
+              See the ones that didn&apos;t make it
             </Link>
           </div>
         </div>
@@ -126,7 +125,7 @@ export default async function Home() {
               Skills & tools
             </h2>
             <p className="mx-auto mt-3 max-w-xl text-slate-400">
-              Languages, frameworks, and design tools I use to ship projects.
+              What I used to make all of that.
             </p>
           </div>
 
