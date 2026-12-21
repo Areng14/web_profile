@@ -40,7 +40,7 @@ export const skills: ApiSkill[] = [
     id: "java",
     skillName: "Java",
     description:
-      "I don't get paid six figures, write banking systems, or code remote controls. It's here for CSA and Minecraft.",
+      "I don't get paid $127,500 a year, write banking systems, or code remote controls. It's here for CSA and Minecraft.",
     color: "#E76F00",
     gradientColor: ["#E76F00", "#B07219"],
     gradientAngle: 45,
